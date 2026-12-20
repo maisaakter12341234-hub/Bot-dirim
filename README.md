@@ -52,7 +52,7 @@ Download the repository and install all required dependencies:
 
 ```bash
 git clone https://github.com/maisaakter12341234-hub/Bot-dirim.git
-cd SiZu-BoT
+cd Bot-Dirim
 npm install
 ```
 
