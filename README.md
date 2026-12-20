@@ -16,7 +16,7 @@
 ![Node](https://img.shields.io/badge/Node.js-20.x-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
 ![Platform](https://img.shields.io/badge/Platform-Messenger-0084FF?style=for-the-badge&logo=messenger&logoColor=white)
 ![Language](https://img.shields.io/badge/Language-JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![Owner](https://img.shields.io/badge/Owner-Nadim-6E40C9?style=for-the-badge&logo=github&logoColor=white)
+![Owner](https://img.shields.io/badge/Owner-Nadimx404-6E40C9?style=for-the-badge&logo=github&logoColor=white)
 
 </div>
 
@@ -74,7 +74,7 @@ For **Railway** or **VPS** deployment:
 
 Watch the full setup and usage tutorial on YouTube:
 
-[![Nadu X Bot Setup & Tutorial](Coming soon)](https://youtu.be/fUIzXsajXys?si=5DRHcONINfdUUUmS)
+[![Nadu X Bot Setup & Tutorial](Coming soon)]()
 
 ▶️ **Watch on YouTube:** [Click Here](https://youtu.be/fUIzXsajXys?si=5DRHcONINfdUUUmS)
 
@@ -84,7 +84,7 @@ Watch the full setup and usage tutorial on YouTube:
 
 <div align="center">
 
-### NADIM • نديم
+#
 
 **Nadim Nadu**
 
@@ -106,13 +106,13 @@ Watch the full setup and usage tutorial on YouTube:
 
 <div align="center">
 
-[![Facebook](https://img.shields.io/badge/Facebook-Nadim-1877F2?style=for-the-badge&logo=facebook&logoColor=white)](https://www.facebook.com/profile.php?id=61597458226020)
+[![Facebook](https://img.shields.io/badge/Facebook-Nadim_Fb-1877F2?style=for-the-badge&logo=facebook&logoColor=white)](https://www.facebook.com/profile.php?id=61597458226020)
 
-[![Instagram](https://img.shields.io/badge/Instagram-Nadim-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/cexynadu1?evlk=MTBhNWdwcng5Ymt4MA==)
+[![Instagram](https://img.shields.io/badge/Instagram-Nadim_Ig-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/cexynadu1?evlk=MTBhNWdwcng5Ymt4MA==)
 
-[![TikTok](https://img.shields.io/badge/TikTok-Nadim-000000?style=for-the-badge&logo=tiktok&logoColor=white)](https://www.tiktok.com/@nadimfucksyou?_r=1&_t=ZS-9CNkiyj0y3C)
+[![TikTok](https://img.shields.io/badge/TikTok-Nadim_Tt-000000?style=for-the-badge&logo=tiktok&logoColor=white)](https://www.tiktok.com/@nadimfucksyou?_r=1&_t=ZS-9CNkiyj0y3C)
 
-[![YouTube](https://img.shields.io/badge/YouTube-Nadim-FF0000?style=for-the-badge&logo=youtube&logoColor=white)]()
+[![YouTube](https://img.shields.io/badge/YouTube-Nadim_Yt-FF0000?style=for-the-badge&logo=youtube&logoColor=white)]()
 
 [![WhatsApp](https://img.shields.io/badge/WhatsApp-Contact-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](01806915602)
 
@@ -124,6 +124,6 @@ Watch the full setup and usage tutorial on YouTube:
 
 <div align="center">
 
-[![GitHub Repository](https://img.shields.io/badge/GitHub-SiZu--BoT-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/sumonkhan7263773e-sudo/SiZu-BoT)
+[![GitHub Repository](https://img.shields.io/badge/GitHub-NaduX--Bot-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/maisaakter12341234-hub/Bot-dirim.git)
 
 </div>
