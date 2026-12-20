@@ -9,7 +9,7 @@ module.exports = {
     name: "uptime2",
     aliases: ["upt2", "up2"],
     version: "4.0",
-    author: "Fahad",
+    author: "Nadim",
     countDown: 15,
     role: 0,
     shortDescription: "Display bot uptime with random video",
@@ -66,7 +66,7 @@ module.exports = {
 
       // ==========================================
       // 📊 SYSTEM DATA
-      // ==========================================
+      // =======================Faha=============
 
       const users = await usersData.getAll();
       const groups = await threadsData.getAll();
@@ -201,7 +201,7 @@ module.exports = {
       // ==========================================
 
       const dashboard = `
-╭─❒ ${bold("ISHUU BOT UPTIME")}
+╭─❒ ${bold("NADU X BOT UPTIME")}
 │ 🕒 ${days}d ${hours}h ${minutes}m ${seconds}s
 ╰───────────────❒
 
