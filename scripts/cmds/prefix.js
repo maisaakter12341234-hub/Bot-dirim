@@ -138,33 +138,14 @@ module.exports = {
 				
 				let nextTheme = "diablo";
 				let videoUrl = VIDEO_DIABLO;
-				let greeting =`╭━━━━━━━━━━━━━━━━━━╮
-       𝗡𝗔𝗗𝗨 𝗫 𝗕𝗢𝗧
-╰━━━━━━━━━━━━━━━━━━╯
-
-👑 𝗢𝘄𝗻𝗲𝗿 : 𝗡𝗮𝗱𝗶𝗺
- ⚡ 𝗦𝘁𝗮𝘁𝘂𝘀 : 𝗔𝗰𝘁𝗶𝘃𝗲
-
-🖤 𝗣𝗢𝗪𝗘𝗥𝗘𝗗 𝗕𝗬 𝗡𝗔𝗗𝗜𝗠`;
+				let greeting = "ʜᴇʏ ᴀᴍɪ ɪɴ ʏᴏᴜʀ ꜱᴇʀᴠɪᴄᴇ 👿🔥ʙᴏᴛ ʙʏ ɴᴀᴅɪᴍ (ɴᴀᴅᴜ) 🖤";
 
 				// যদি আগে Diablo দেওয়া থাকে, তবে এবার Jisoo দিব
 				if (currentTheme === "diablo") {
 					nextTheme = "jisoo";
 					videoUrl = VIDEO_JISOO;
-					greeting = let msgBody = `╭━━━━━━━━━━━━━━━━━━╮
-       𝗡𝗔𝗗𝗨 𝗫 𝗕𝗢𝗧
-╰━━━━━━━━━━━━━━━━━━╯
-
-👑 𝗢𝘄𝗻𝗲𝗿 : 𝗡𝗮𝗱𝗶𝗺
- ⚡ 𝗦𝘁𝗮𝘁𝘂𝘀 : 𝗔𝗰𝘁𝗶𝘃𝗲
-
-🖤 𝗣𝗢𝗪𝗘𝗥𝗘𝗗 𝗕𝗬 𝗡𝗔𝗗𝗜𝗠`;
-				
-				
-				
-				
-				
-	        	}
+					greeting = "ʜᴇʏ ᴀᴍɪ ɪɴ ʏᴏᴜʀ ꜱᴇʀᴠɪᴄᴇ 🌸🗡️ʙᴏᴛ ʙʏ ɴᴀᴅɪᴍ (ɴᴀᴅᴜ) 🖤";
+				}
 
 				// ২. নতুন স্টেট সেভ করা
 				await threadsData.set(event.threadID, nextTheme, "data.prefixTheme");
