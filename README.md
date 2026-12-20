@@ -39,7 +39,7 @@ The bot is designed for Messenger groups with entertainment, media downloading, 
 | ❤️ **Fun Commands** | Ship, NeedGF, NeedBF and more |
 | ⚙️ **Custom Commands** | Easy JavaScript command system |
 | 🌐 **API Support** | External API integration |
-| 🌸 **Custom Identity** | Sizuka Minamoto bot identity |
+| 🌸 **Custom Identity** | Nadu X Bot identity |
 
 > ⚠️ This project is intended for educational and personal use.
 
@@ -84,9 +84,9 @@ Watch the full setup and usage tutorial on YouTube:
 
 <div align="center">
 
-### 𝗙𝗔𝗛𝗔𝗗 • فهد
+### NADIM • نديم
 
-**Fahad Mridha**
+**Nadim Nadu**
 
 **Bot Owner & Developer**
 
