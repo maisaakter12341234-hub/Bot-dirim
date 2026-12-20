@@ -106,15 +106,15 @@ Watch the full setup and usage tutorial on YouTube:
 
 <div align="center">
 
-[![Facebook](https://img.shields.io/badge/Facebook-Ahmed%20Sumon-1877F2?style=for-the-badge&logo=facebook&logoColor=white)](https://facebook.com/Ahmedsumon8790)
+[![Facebook](https://img.shields.io/badge/Facebook-Nadim-1877F2?style=for-the-badge&logo=facebook&logoColor=white)](https://www.facebook.com/profile.php?id=61597458226020)
 
-[![Instagram](https://img.shields.io/badge/Instagram-sumonahmed7890-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/sumonahmed7890)
+[![Instagram](https://img.shields.io/badge/Instagram-Nadim-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/cexynadu1?evlk=MTBhNWdwcng5Ymt4MA==)
 
-[![TikTok](https://img.shields.io/badge/TikTok-ahmed__sumon6749-000000?style=for-the-badge&logo=tiktok&logoColor=white)](https://www.tiktok.com/@ahmed_sumon6749)
+[![TikTok](https://img.shields.io/badge/TikTok-Nadim-000000?style=for-the-badge&logo=tiktok&logoColor=white)](https://www.tiktok.com/@nadimfucksyou?_r=1&_t=ZS-9CNkiyj0y3C)
 
-[![YouTube](https://img.shields.io/badge/YouTube-mrsumon6749-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtube.com/@mrsumon6749)
+[![YouTube](https://img.shields.io/badge/YouTube-Nadim-FF0000?style=for-the-badge&logo=youtube&logoColor=white)]()
 
-[![WhatsApp](https://img.shields.io/badge/WhatsApp-013********-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/8801615197003)
+[![WhatsApp](https://img.shields.io/badge/WhatsApp-Contact-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](01806915602)
 
 </div>
 
