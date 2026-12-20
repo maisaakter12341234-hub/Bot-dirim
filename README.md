@@ -52,7 +52,7 @@ Download the repository and install all required dependencies:
 
 ```bash
 git clone https://github.com/maisaakter12341234-hub/Bot-dirim.git
-cd Bot-Dirim
+cd Bot-dirim
 npm install
 ```
 
