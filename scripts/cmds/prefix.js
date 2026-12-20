@@ -1,93 +1,83 @@
 const fs = require("fs-extra");
+const path = require("path");
+const axios = require("axios");
 const { utils } = global;
 
+// ============================================================
+// CONFIGURATION
+// ============================================================
+// তোর Owner UID (প্রিফিক্স চেঞ্জ শুধু তুই করতে পারবি)
+const OWNER_UIDS = [
+	"61596418592679",
+	"61596418592679", // ব্যাকআপ
+	"61595703197324" // ব্যাকআপ
+];
+
+// ভিডিও লিংক
+const VIDEO_DIABLO = "https://files.catbox.moe/ua6c56.mp4";
+const VIDEO_JISOO = "https://files.catbox.moe/ibrlfo.mp4";
+
+// Small Caps Map
+const SC_MAP = {
+  a:"ᴀ",b:"ʙ",c:"ᴄ",d:"ᴅ",e:"ᴇ",f:"ꜰ",g:"ɢ",h:"ʜ",i:"ɪ",j:"ᴊ",
+  k:"ᴋ",l:"ʟ",m:"ᴍ",n:"ɴ",o:"ᴏ",p:"ᴘ",q:"ǫ",r:"ʀ",s:"ꜱ",t:"ᴛ",
+  u:"ᴜ",v:"ᴠ",w:"ᴡ",x:"x",y:"ʏ",z:"ᴢ",
+  A:"ᴀ",B:"ʙ",C:"ᴄ",D:"ᴅ",E:"ᴇ",F:"ꜰ",G:"ɢ",H:"ʜ",I:"ɪ",J:"ᴊ",
+  K:"ᴋ",L:"ʟ",M:"ᴍ",N:"ɴ",O:"ᴏ",P:"ᴘ",Q:"ǫ",R:"ʀ",S:"ꜱ",T:"ᴛ",
+  U:"ᴜ",V:"ᴠ",W:"ᴡ",X:"x",Y:"ʏ",Z:"ᴢ"
+};
+
+function sc(text) {
+  if (typeof text !== "string") return String(text || "");
+  return text.split("").map(c => SC_MAP[c] || c).join("");
+}
+
+// ============================================================
+// MODULE
+// ============================================================
 module.exports = {
 	config: {
 		name: "prefix",
-		version: "1.4",
-		author: "NTKhang",
+		version: "4.0.0",
+		author: "NTKhang | Updated by DI-ABLO",
 		countDown: 5,
 		role: 0,
-		description: "Thay đổi dấu lệnh của bot trong box chat của bạn hoặc cả hệ thống bot (chỉ admin bot)",
+		description: "Change bot prefix & show theme info",
 		category: "config",
 		guide: {
-			vi: "   {pn} <new prefix>: thay đổi prefix mới trong box chat của bạn"
-				+ "\n   Ví dụ:"
+			en: "   {pn} <new prefix>: ᴄʜᴀɴɢᴇ ɴᴇᴡ ᴘʀᴇꜰɪx ɪɴ ʏᴏᴜʀ ᴄʜᴀᴛ"
+				+ "\n   ᴇxᴀᴍᴘʟᴇ:"
 				+ "\n    {pn} #"
-				+ "\n\n   {pn} <new prefix> -g: thay đổi prefix mới trong hệ thống bot (chỉ admin bot)"
-				+ "\n   Ví dụ:"
+				+ "\n\n   {pn} <new prefix> -g: ᴄʜᴀɴɢᴇ ɴᴇᴡ ᴘʀᴇꜰɪx ɪɴ ꜱʏꜱᴛᴇᴍ ʙᴏᴛ (ᴏᴡɴᴇʀ ᴏɴʟʏ)"
+				+ "\n   ᴇxᴀᴍᴘʟᴇ:"
 				+ "\n    {pn} # -g"
-				+ "\n\n   {pn} reset: thay đổi prefix trong box chat của bạn về mặc định",
-			en: "   {pn} <new prefix>: change new prefix in your box chat"
-				+ "\n   Example:"
-				+ "\n    {pn} #"
-				+ "\n\n   {pn} <new prefix> -g: change new prefix in system bot (only admin bot)"
-				+ "\n   Example:"
-				+ "\n    {pn} # -g"
-				+ "\n\n   {pn} reset: change prefix in your box chat to default"
+				+ "\n\n   {pn} reset: ʀᴇꜱᴇᴛ ᴘʀᴇꜰɪx ɪɴ ʏᴏᴜʀ ᴄʜᴀᴛ ᴛᴏ ᴅᴇꜰᴀᴜʟᴛ"
 		}
 	},
 
 	langs: {
-		vi: {
-			reset: "Đã reset prefix của bạn về mặc định: %1",
-			onlyAdmin: "Chỉ admin mới có thể thay đổi prefix hệ thống bot",
-			confirmGlobal: "Vui lòng thả cảm xúc bất kỳ vào tin nhắn này để xác nhận thay đổi prefix của toàn bộ hệ thống bot",
-			confirmThisThread: "Vui lòng thả cảm xúc bất kỳ vào tin nhắn này để xác nhận thay đổi prefix trong nhóm chat của bạn",
-			successGlobal: "Đã thay đổi prefix hệ thống bot thành: %1",
-			successThisThread: "Đã thay đổi prefix trong nhóm chat của bạn thành: %1",
-			myPrefix: "🌐 Prefix của hệ thống: %1\n🛸 Prefix của nhóm bạn: %2"
-		},
 		en: {
-			reset: "Your prefix has been reset to default: %1",
-			onlyAdmin: "Only admin can change prefix of system bot",
-			confirmGlobal: "Please react to this message to confirm change prefix of system bot",
-			confirmThisThread: "Please react to this message to confirm change prefix in your box chat",
-			successGlobal: "Changed prefix of system bot to: %1",
-			successThisThread: "Changed prefix in your box chat to: %1",
-			myPrefix: "Hey senpai! ~_~\n🌐 Global prefix: %1\n🛸 Your group chat prefix: %2"
-		},
-		tl: {
-			reset: "Ang iyong prefix ay na-reset sa default: %1",
-			onlyAdmin: "Ang admin lamang ang maaaring magbago ng prefix ng system bot",
-			confirmGlobal: "Mangyaring mag-react sa mensaheng ito para kumpirmahin ang pagbabago ng prefix ng system bot",
-			confirmThisThread: "Mangyaring mag-react sa mensaheng ito para kumpirmahin ang pagbabago ng prefix sa iyong box chat",
-			successGlobal: "Binago ang prefix ng system bot sa: %1",
-			successThisThread: "Binago ang prefix sa iyong box chat sa: %1",
-			myPrefix: "Hey senpai! ~_~\n🌐 Global prefix: %1\n🛸 Prefix ng iyong group chat: %2"
-		},
-		hi: {
-			reset: "Aapka prefix default par reset kar diya gaya: %1",
-			onlyAdmin: "Sirf admin hi system bot ka prefix badal sakta hai",
-			confirmGlobal: "System bot ka prefix badlne ki pushthi ke liye is message par react karein",
-			confirmThisThread: "Aapke box chat mein prefix badlne ki pushthi ke liye is message par react karein",
-			successGlobal: "System bot ka prefix badal diya gaya: %1",
-			successThisThread: "Aapke box chat ka prefix badal diya gaya: %1",
-			myPrefix: "Hey senpai! ~_~\n🌐 Global prefix: %1\n🛸 Aapke group chat ka prefix: %2"
-		},
-		ar: {
-			reset: "تمت إعادة تعيين بادئتك إلى الافتراضي: %1",
-			onlyAdmin: "فقط المسؤول يمكنه تغيير بادئة بوت النظام",
-			confirmGlobal: "الرجاء التفاعل مع هذه الرسالة لتأكيد تغيير بادئة بوت النظام",
-			confirmThisThread: "الرجاء التفاعل مع هذه الرسالة لتأكيد تغيير البادئة في محادثتك",
-			successGlobal: "تم تغيير بادئة بوت النظام إلى: %1",
-			successThisThread: "تم تغيير البادئة في محادثتك إلى: %1",
-			myPrefix: "Hey senpai! ~_~\n🌐 البادئة العامة: %1\n🛸 بادئة مجموعتك: %2"
-		},
-		bn: {
-			reset: "আপনার prefix default এ রিসেট করা হয়েছে: %1",
-			onlyAdmin: "শুধুমাত্র admin system bot এর prefix পরিবর্তন করতে পারবে",
-			confirmGlobal: "System bot এর prefix পরিবর্তন নিশ্চিত করতে এই message এ react করুন",
-			confirmThisThread: "আপনার box chat এ prefix পরিবর্তন নিশ্চিত করতে এই message এ react করুন",
-			successGlobal: "System bot এর prefix পরিবর্তন হয়েছে: %1",
-			successThisThread: "আপনার box chat এর prefix পরিবর্তন হয়েছে: %1",
-			myPrefix: "Hey senpai! ~_~\n🌐 Global prefix: %1\n🛸 আপনার group chat prefix: %2"
+			reset: "✅ 𝗣𝗥𝗘𝗙𝗜𝗫 𝗥𝗘𝗦𝗘𝗧\n━━━━━━━━━━━━━━━━━━\nʏᴏᴜʀ ᴘʀᴇꜰɪx ʜᴀꜱ ʙᴇᴇɴ ʀᴇꜱᴇᴛ ᴛᴏ ᴅᴇꜰᴀᴜʟᴛ: %1",
+			onlyAdmin: "❌ 𝗢𝗪𝗡𝗘𝗥 𝗢𝗡𝗟𝗬\n━━━━━━━━━━━━━━━━━━\nꜱᴏʀʀʏ ʙᴀʙʏ, ᴏɴʟʏ ᴛʜᴇ ʙᴏᴛ ᴏᴡɴᴇʀ ᴄᴀɴ ᴄʜᴀɴɢᴇ ᴛʜᴇ ᴘʀᴇꜰɪx.",
+			confirmGlobal: "⚠️ 𝗖𝗢𝗡𝗙𝗜𝗥𝗠 𝗚𝗟𝗢𝗕𝗔𝗟 𝗖𝗛𝗔𝗡𝗚𝗘\n━━━━━━━━━━━━━━━━━━\nᴘʟᴇᴀꜱᴇ ʀᴇᴀᴄᴛ ᴛᴏ ᴛʜɪꜱ ᴍᴇꜱꜱᴀɢᴇ ᴛᴏ ᴄᴏɴꜰɪʀᴍ ᴄʜᴀɴɢɪɴɢ ᴛʜᴇ ᴘʀᴇꜰɪx ꜰᴏʀ ᴛʜᴇ ᴇɴᴛɪʀᴇ ʙᴏᴛ ꜱʏꜱᴛᴇᴍ.",
+			confirmThisThread: "⚠️ 𝗖𝗢𝗡𝗙𝗜𝗥𝗠 𝗖𝗛𝗔𝗧 𝗖𝗛𝗔𝗡𝗚𝗘\n━━━━━━━━━━━━━━━━━━\nᴘʟᴇᴀꜱᴇ ʀᴇᴀᴄᴛ ᴛᴏ ᴛʜɪꜱ ᴍᴇꜱꜱᴀɢᴇ ᴛᴏ ᴄᴏɴꜰɪʀᴍ ᴄʜᴀɴɢɪɴɢ ᴛʜᴇ ᴘʀᴇꜰɪx ꜰᴏʀ ᴛʜɪꜱ ᴄʜᴀᴛ.",
+			successGlobal: "✅ 𝗚𝗟𝗢𝗕𝗔𝗟 𝗣𝗥𝗘𝗙𝗜𝗫 𝗖𝗛𝗔𝗡𝗚𝗘𝗗\n━━━━━━━━━━━━━━━━━━\n🌐 ɴᴇᴡ ꜱʏꜱᴛᴇᴍ ᴘʀᴇꜰɪx: %1",
+			successThisThread: "✅ 𝗖𝗛𝗔𝗧 𝗣𝗥𝗘𝗙𝗜𝗫 𝗖𝗛𝗔𝗡𝗚𝗘𝗗\n━━━━━━━━━━━━━━━━━━\n🛸 ɴᴇᴡ ᴄʜᴀᴛ ᴘʀᴇꜰɪx: %1",
+			invalidPrefix: "❌ 𝗜𝗡𝗩𝗔𝗟𝗜𝗗 𝗣𝗥𝗘𝗙𝗜𝗫\n━━━━━━━━━━━━━━━━━━\nᴘʀᴇꜰɪx ᴄᴀɴɴᴏᴛ ʙᴇ ʟᴏɴɢᴇʀ ᴛʜᴀɴ 3 ᴄʜᴀʀᴀᴄᴛᴇʀꜱ ᴀɴᴅ ᴄᴀɴɴᴏᴛ ᴄᴏɴᴛᴀɪɴ ꜱᴘᴀᴄᴇꜱ."
 		}
 	},
 
+	// ============================================================
+	// ON START (Prefix Change Logic)
+	// ============================================================
 	onStart: async function ({ message, role, args, commandName, event, threadsData, getLang }) {
 		if (!args[0])
 			return message.SyntaxError();
+
+		// ★ Owner Check ★ (শুধু তুই প্রিফিক্স চেঞ্জ করতে পারবি)
+		if (!OWNER_UIDS.includes(String(event.senderID))) {
+			return message.reply(getLang("onlyAdmin"));
+		}
 
 		if (args[0] == 'reset') {
 			await threadsData.set(event.threadID, null, "data.prefix");
@@ -95,26 +85,33 @@ module.exports = {
 		}
 
 		const newPrefix = args[0];
+
+		if (newPrefix.includes(" ") || newPrefix.length > 3) {
+			return message.reply(getLang("invalidPrefix"));
+		}
+
 		const formSet = {
 			commandName,
 			author: event.senderID,
 			newPrefix
 		};
 
-		if (args[1] === "-g")
-			if (role < 2)
-				return message.reply(getLang("onlyAdmin"));
-			else
-				formSet.setGlobal = true;
-		else
+		if (args[1] === "-g") {
+			formSet.setGlobal = true;
+		} else {
 			formSet.setGlobal = false;
+		}
 
 		return message.reply(args[1] === "-g" ? getLang("confirmGlobal") : getLang("confirmThisThread"), (err, info) => {
+			if (err) return;
 			formSet.messageID = info.messageID;
 			global.GoatBot.onReaction.set(info.messageID, formSet);
 		});
 	},
 
+	// ============================================================
+	// ON REACTION (Confirm Change)
+	// ============================================================
 	onReaction: async function ({ message, threadsData, event, Reaction, getLang }) {
 		const { author, newPrefix, setGlobal } = Reaction;
 		if (event.userID !== author)
@@ -130,10 +127,85 @@ module.exports = {
 		}
 	},
 
-	onChat: async function ({ event, message, getLang }) {
-		if (event.body && event.body.toLowerCase() === "prefix")
-			return () => {
-				return message.reply(getLang("myPrefix", global.GoatBot.config.prefix, utils.getPrefix(event.threadID)));
-			};
+	// ============================================================
+	// ON CHAT (Diablo / Jisoo Alternate System)
+	// ============================================================
+	onChat: async function ({ event, message, threadsData }) {
+		if (event.body && event.body.toLowerCase() === "prefix") {
+			try {
+				// ১. ডাটা থেকে আগের স্টেট চেক করা (Diablo না Jisoo)
+				let currentTheme = await threadsData.get(event.threadID, "data.prefixTheme");
+				
+				let nextTheme = "diablo";
+				let videoUrl = VIDEO_DIABLO;
+				let greeting = "ʜᴇʏ ᴀᴍɪ ɪɴ ʏᴏᴜʀ ꜱᴇʀᴠɪᴄᴇ 👿🔥ʙᴏᴛ ʙʏ ɴᴀᴅɪᴍ (ɴᴀᴅᴜ) 🖤";
+
+				// যদি আগে Diablo দেওয়া থাকে, তবে এবার Jisoo দিব
+				if (currentTheme === "diablo") {
+					nextTheme = "jisoo";
+					videoUrl = VIDEO_JISOO;
+					greeting = let msgBody = `╭━━━━━━━━━━━━━━━━━━╮
+       𝗡𝗔𝗗𝗨 𝗫 𝗕𝗢𝗧
+╰━━━━━━━━━━━━━━━━━━╯
+
+👑 𝗢𝘄𝗻𝗲𝗿 : 𝗡𝗮𝗱𝗶𝗺
+ ⚡ 𝗦𝘁𝗮𝘁𝘂𝘀 : 𝗔𝗰𝘁𝗶𝘃𝗲
+
+🖤 𝗣𝗢𝗪𝗘𝗥𝗘𝗗 𝗕𝗬 𝗡𝗔𝗗𝗜𝗠`;;
+				
+				
+				
+				
+				
+	        	}
+
+				// ২. নতুন স্টেট সেভ করা
+				await threadsData.set(event.threadID, nextTheme, "data.prefixTheme");
+
+				// ৩. প্রিফিক্স ইনফো বের করা
+				const systemPrefix = global.GoatBot.config.prefix || "zx";
+				const threadPrefix = utils.getPrefix(event.threadID) || systemPrefix;
+
+				let msgBody = `> ${greeting}\n`;
+				msgBody += `━━━━━━━━━━━━━━━━━━\n`;
+				msgBody += `🛸 𝗬𝗼𝘂𝗿 𝗯𝗼𝘅 𝗽𝗿𝗲𝗳𝗶𝘅: ${threadPrefix}\n`;
+				msgBody += `🌐 𝗦𝘆𝘀𝘁𝗲𝗺 𝗽𝗿𝗲𝗳𝗶𝘅: ${systemPrefix}\n`;
+
+				// ৪. ভিডিও ডাউনলোড এবং ক্যাশ (বারবার ডাউনলোড হবে না)
+				const cacheDir = path.join(__dirname, "cache");
+				await fs.ensureDir(cacheDir);
+				const videoPath = path.join(cacheDir, `${nextTheme}_theme.mp4`);
+
+				// যদি ক্যাশে ভিডিও না থাকে, তবে ডাউনলোড করব
+				if (!fs.existsSync(videoPath)) {
+					try {
+						const res = await axios.get(videoUrl, { responseType: "stream", timeout: 15000 });
+						const writer = fs.createWriteStream(videoPath);
+						res.data.pipe(writer);
+						await new Promise((resolve, reject) => {
+							writer.on("finish", resolve);
+							writer.on("error", reject);
+						});
+					} catch (e) {
+						console.error("[PREFIX VIDEO DOWNLOAD FAILED]:", e.message);
+					}
+				}
+
+				// ৫. ভিডিওসহ বা শুধু টেক্সট মেসেজ পাঠানো
+				if (fs.existsSync(videoPath)) {
+					return message.reply({
+						body: msgBody,
+						attachment: fs.createReadStream(videoPath)
+					});
+				} else {
+					// ভিডিও ডাউনলোড ফেইল করলে শুধু টেক্সট যাবে
+					return message.reply(msgBody);
+				}
+
+			} catch (e) {
+				console.error("PREFIX ONCHAT ERROR:", e);
+				return message.reply("❌ Error: " + e.message);
+			}
+		}
 	}
 };
