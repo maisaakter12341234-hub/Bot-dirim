@@ -24,7 +24,7 @@
 
 ## ◈ About
 
-Assalamu Alaikum! **Shizu Bot** is a customizable Facebook Messenger bot built with **Node.js** and **JavaScript**.
+Assalamu Alaikum! **Nadu X Bot** is a customizable Facebook Messenger bot built with **Node.js** and **JavaScript**.
 
 The bot is designed for Messenger groups with entertainment, media downloading, AI, utility, group-management and custom commands.
 
@@ -74,9 +74,9 @@ For **Railway** or **VPS** deployment:
 
 Watch the full setup and usage tutorial on YouTube by clicking the thumbnail below:
 
-[![Shizu Bot Setup & Tutorial](https://img.youtube.com/vi/fUIzXsajXys/maxresdefault.jpg)](https://youtu.be/fUIzXsajXys?si=5DRHcONINfdUUUmS)
+[![ Nadu X Bot Setup & Tutorial](Coming soon)
 
-▶️ **Watch on YouTube:** [https://youtu.be/fUIzXsajXys?si=5DRHcONINfdUUUmS](https://youtu.be/fUIzXsajXys?si=5DRHcONINfdUUUmS)
+▶️ **Watch on YouTube:** [https://youtu.be/fUIzXsajXys?si=5DRHcONINfdUUUmS](Coming Soon)
 
 ---
 
@@ -94,10 +94,10 @@ Watch the full setup and usage tutorial on YouTube by clicking the thumbnail bel
 
 | Information | Details |
 |---|---|
-| 👑 Name | Fahad Mridha |
-| 🎯 Nickname | Fahad / Prime |
-| 📍 Hometown | Brahmanbaria, Bangladesh |
-| 🤖 Project | Ishuu Bot |
+| 👑 Name | Nadim |
+| 🎯 Nickname | Nadu |
+| 📍 Hometown | Naogaon, Bangladesh |
+| 🤖 Project | Nadu X Bot|
 | 👑 Role | Owner / Developer |
 
 ---
