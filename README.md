@@ -51,7 +51,7 @@ The bot is designed for Messenger groups with entertainment, media downloading, 
 Download the repository and install all required dependencies:
 
 ```bash
-git clone https://github.com/sumonkhan7263773e-sudo/SiZu-BoT.git
+git clone https://github.com/maisaakter12341234-hub/Bot-dirim.git
 cd SiZu-BoT
 npm install
 ```
@@ -75,7 +75,7 @@ Watch the full setup and usage tutorial on YouTube:
 
 [![Nadu X Bot Setup & Tutorial](Coming soon)]()
 
-▶️ **Watch on YouTube:** [Click Here](https://youtu.be/fUIzXsajXys?si=5DRHcONINfdUUUmS)
+▶️ **Watch on YouTube:** [Click Here]()
 
 ---
 
