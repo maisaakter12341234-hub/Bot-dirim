@@ -1,298 +1,201 @@
 const fs = require("fs-extra");
 const path = require("path");
-const https = require("https");
+const axios = require("axios"); // ★ https বাদ দিয়ে axios ব্যবহার করা হলো
+
+// --- Fonts ---
+const smallCapsMap = {
+  a:'ᴀ', b:'ʙ', c:'ᴄ', d:'ᴅ', e:'ᴇ', f:'ꜰ',
+  g:'ɢ', h:'ʜ', i:'ɪ', j:'ᴊ', k:'ᴋ', l:'ʟ',
+  m:'ᴍ', n:'ɴ', o:'ᴏ', p:'ᴘ', q:'ǫ', r:'ʀ',
+  s:'ꜱ', t:'ᴛ', u:'ᴜ', v:'ᴠ', w:'ᴡ', x:'x',
+  y:'ʏ', z:'ᴢ'
+};
+
+const cmdFontMap = {
+  ...smallCapsMap,
+  '0':'⁰','1':'¹','2':'²','3':'³','4':'⁴',
+  '5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'
+};
+
+const toSmallCaps = t =>
+  t.toLowerCase().split("").map(c => smallCapsMap[c] || c).join("");
+
+const toCmdFont = t =>
+  t.toLowerCase().split("").map(c => cmdFontMap[c] || c).join("");
 
 module.exports = {
   config: {
     name: "help",
-    aliases: ["menu", "commands"],
-    version: "7.0",
-    author: "Fahad",
-    shortDescription: "Show all commands",
-    longDescription: "Show all available commands in a stylish category menu",
+    aliases: ["menu", "cmdsmenu"],
+    version: "6.2",
+    author: "𝗡𝗔𝗗𝗨",
+    shortDescription: "Show all commands or specific command info",
+    longDescription: "Display the full command list with category menu or detailed guide for a specific command.",
     category: "system",
-    guide: "{pn}help [command name]"
+    guide: {
+      en: "{pn} [command name]"
+    }
   },
 
   onStart: async function ({ message, args, prefix }) {
     const allCommands = global.GoatBot.commands;
-
-    // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-    // 𝐅𝐀𝐍𝐂𝐘 𝐅𝐎𝐍𝐓
-    // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-    const fancyFont = (str) => {
-      const map = {
-        A:"𝐀",B:"𝐁",C:"𝐂",D:"𝐃",E:"𝐄",F:"𝐅",G:"𝐆",H:"𝐇",
-        I:"𝐈",J:"𝐉",K:"𝐊",L:"𝐋",M:"𝐌",N:"𝐍",O:"𝐎",P:"𝐏",
-        Q:"𝐐",R:"𝐑",S:"𝐒",T:"𝐓",U:"𝐔",V:"𝐕",W:"𝐖",X:"𝐗",
-        Y:"𝐘",Z:"𝐙",
-        a:"𝐚",b:"𝐛",c:"𝐜",d:"𝐝",e:"𝐞",f:"𝐟",g:"𝐠",h:"𝐡",
-        i:"𝐢",j:"𝐣",k:"𝐤",l:"𝐥",m:"𝐦",n:"𝐧",o:"𝐨",p:"𝐩",
-        q:"𝐪",r:"𝐫",s:"𝐬",t:"𝐭",u:"𝐮",v:"𝐯",w:"𝐰",x:"𝐱",
-        y:"𝐲",z:"𝐳"
-      };
-
-      return String(str)
-        .split("")
-        .map(c => map[c] || c)
-        .join("");
-    };
-
-    // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-    // 𝐂𝐀𝐓𝐄𝐆𝐎𝐑𝐘 𝐅𝐎𝐍𝐓
-    // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-    const categoryFont = (str) => {
-      const map = {
-        A:"𝐀",B:"𝐁",C:"𝐂",D:"𝐃",E:"𝐄",F:"𝐅",G:"𝐆",H:"𝐇",
-        I:"𝐈",J:"𝐉",K:"𝐊",L:"𝐋",M:"𝐌",N:"𝐍",O:"𝐎",P:"𝐏",
-        Q:"𝐐",R:"𝐑",S:"𝐒",T:"𝐓",U:"𝐔",V:"𝐕",W:"𝐖",X:"𝐗",
-        Y:"𝐘",Z:"𝐙"
-      };
-
-      return String(str)
-        .toUpperCase()
-        .split("")
-        .map(c => map[c] || c)
-        .join("");
-    };
-
-    // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-    // 𝐂𝐋𝐄𝐀𝐍 𝐂𝐀𝐓𝐄𝐆𝐎𝐑𝐘
-    // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-    const cleanCategoryName = (text) => {
-      return text
-        ? String(text).toLowerCase().trim()
-        : "others";
-    };
-
-    // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-    // 𝐈𝐍𝐃𝐈𝐕𝐈𝐃𝐔𝐀𝐋 𝐂𝐎𝐌𝐌𝐀𝐍𝐃 𝐈𝐍𝐅𝐎
-    // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-    if (args[0]) {
-      const cmdName = String(args[0]).toLowerCase();
-
-      const cmd =
-        allCommands.get(cmdName) ||
-        [...allCommands.values()].find(
-          c => c.config.aliases?.some(
-            alias => String(alias).toLowerCase() === cmdName
-          )
-        );
-
-      if (!cmd) {
-        return message.reply(
-`╭━━━━━━━━━━━━━━━━━━╮
-┃  ❌ 𝐂𝐎𝐌𝐌𝐀𝐍𝐃 𝐍𝐎𝐓 𝐅𝐎𝐔𝐍𝐃
-╰━━━━━━━━━━━━━━━━━━╯
-
-✦ Command : ${fancyFont(cmdName)}
-✦ Status  : Not Available
-
-➤ Try ${prefix}help
-➤ See the full command list`
-        );
-      }
-
-      const usage =
-        typeof cmd.config.guide === "string"
-          ? cmd.config.guide.replace("{pn}", cmd.config.name)
-          : cmd.config.name;
-
-      const aliases =
-        cmd.config.aliases?.length
-          ? cmd.config.aliases.join(", ")
-          : "None";
-
-      const infoMsg =
-`╭━━━━━━━━━━━━━━━━━━━━╮
-┃   🧩 𝐂𝐎𝐌𝐌𝐀𝐍𝐃 𝐈𝐍𝐅𝐎
-╰━━━━━━━━━━━━━━━━━━━━╯
-
-✦ 𝐍𝐚𝐦𝐞      ➤ ${fancyFont(cmd.config.name)}
-✦ 𝐀𝐥𝐢𝐚𝐬𝐞𝐬   ➤ ${fancyFont(aliases)}
-✦ 𝐂𝐚𝐭𝐞𝐠𝐨𝐫𝐲   ➤ ${categoryFont(cmd.config.category || "Others")}
-✦ 𝐕𝐞𝐫𝐬𝐢𝐨𝐧    ➤ v${cmd.config.version || "1.0"}
-✦ 𝐀𝐮𝐭𝐡𝐨𝐫     ➤ ${fancyFont(cmd.config.author || "Sumon")}
-
-━━━━━━━━━━━━━━━━━━━━
-
-📌 𝐔𝐒𝐀𝐆𝐄
-➤ ${prefix}${usage}
-
-📝 𝐃𝐄𝐒𝐂𝐑𝐈𝐏𝐓𝐈𝐎𝐍
-➤ ${cmd.config.longDescription ||
-   cmd.config.shortDescription ||
-   "No description available."}
-
-━━━━━━━━━━━━━━━━━━━━
-👑 𝐇𝐄𝐋𝐏 𝐒𝐘𝐒𝐓𝐄𝐌
-➤ ${prefix}help
-➤ ${prefix}help ${cmd.config.name}`;
-
-      return message.reply(infoMsg);
-    }
-
-    // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-    // 𝐂𝐀𝐓𝐄𝐆𝐎𝐑𝐘 𝐆𝐑𝐎𝐔𝐏𝐈𝐍𝐆
-    // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     const categories = {};
 
-    for (const [name, cmd] of allCommands) {
-      if (!cmd || !cmd.config) continue;
+    const cleanCategoryName = (text) => {
+      if (!text) return "OTHERS";
+      return text
+        .normalize("NFKD")
+        .replace(/[^\w\s-]/g, "")
+        .replace(/\s+/g, " ")
+        .trim()
+        .toUpperCase();
+    };
 
+    // --- organize commands ---
+    for (const [, cmd] of allCommands) {
+      if (!cmd?.config || cmd.config.name === "help") continue;
       const cat = cleanCategoryName(cmd.config.category);
+      if (!categories[cat]) categories[cat] = [];
+      categories[cat].push(cmd.config.name);
+    }
 
-      if (!categories[cat]) {
-        categories[cat] = [];
+    // --- video list ---
+    const videoURLs = [
+      "https://files.catbox.moe/pqk9vw.mp4",
+      "https://files.catbox.moe/rzskvk.mp4",
+      "https://files.catbox.moe/ul4tea.mp4",
+      "https://files.catbox.moe/tozvkt.mp4",
+      "https://files.catbox.moe/erh7tz.mp4",
+      "https://files.catbox.moe/rb3ko4.mp4",
+      "https://files.catbox.moe/4kfh9e.mp4",
+      "https://files.catbox.moe/l2lu5d.mp4",
+      "https://files.catbox.moe/1225st.mp4",
+      "https://files.catbox.moe/skinya.mp4"
+    ];
+
+    const cacheDir = path.join(__dirname, "cache");
+    if (!fs.existsSync(cacheDir)) fs.mkdirSync(cacheDir, { recursive: true });
+
+    const indexFile = path.join(cacheDir, "help_video_index.json");
+    let index = 0;
+
+    if (fs.existsSync(indexFile)) {
+      try {
+        index = (JSON.parse(fs.readFileSync(indexFile)).index + 1) % videoURLs.length;
+      } catch {}
+    }
+
+    fs.writeFileSync(indexFile, JSON.stringify({ index }));
+
+    const videoPath = path.join(cacheDir, `help_video_${index}.mp4`);
+    
+    // ★ ফিক্স: ভিডিও ডাউনলোড এবং সাইজ ভ্যালিডেশন
+    let attachment = null;
+    
+    // যদি আগের ফাইল ফাঁকা (0 byte) থাকে, তবে ডিলিট করে দেব
+    if (fs.existsSync(videoPath)) {
+      const stats = fs.statSync(videoPath);
+      if (stats.size < 10000) { // ১০ কিলোবাইটের ছোট মানে ফাঁকা বা করাপ্টেড
+        fs.unlinkSync(videoPath);
+      }
+    }
+
+    if (!fs.existsSync(videoPath)) {
+      try {
+        await downloadFile(videoURLs[index], videoPath);
+        attachment = fs.createReadStream(videoPath);
+      } catch (err) {
+        console.log("[HELP VIDEO ERROR]: Video download failed, sending text only.", err.message);
+      }
+    } else {
+      attachment = fs.createReadStream(videoPath);
+    }
+
+    // --- single command ---
+    if (args[0]) {
+      const query = args[0].toLowerCase();
+
+      const cmd =
+        allCommands.get(query) ||
+        [...allCommands.values()].find(c =>
+          (c.config?.aliases || []).map(a => a.toLowerCase()).includes(query)
+        );
+
+      if (!cmd || !cmd.config) {
+        return message.reply(`❌ Command "${query}" not found.`);
       }
 
-      categories[cat].push(name);
+      const {
+        name, version, category, shortDescription, longDescription, aliases, guide, author
+      } = cmd.config;
+
+      const desc =
+        typeof longDescription === "string"
+          ? longDescription
+          : longDescription?.en || shortDescription?.en || shortDescription || "No description";
+
+      const usage =
+        (typeof guide === "string" ? guide : guide?.en || `{pn}${name}`).replace(/{pn}/g, prefix);
+
+      return message.reply({
+        body:
+          `🌜 COMMAND INFO 🌛\n\n` +
+          `⧃ Name: ${name}\n\n` +
+          `⧃ Category: ${category || "None"}\n\n` +
+          `⧃ Description: ${desc}\n\n` +
+          `⧃ Aliases: ${aliases?.length ? aliases.join(", ") : "None"}\n\n` +
+          `⧃ Usage: ${usage}\n\n` +
+          `⧃ Author: ${author || "Nadu"}\n\n` +
+          `⧃ Version: ${version || "1.0"}`,
+        attachment: attachment
+      });
     }
 
-    // Sort commands inside categories
-    for (const cat of Object.keys(categories)) {
-      categories[cat].sort((a, b) =>
-        String(a).localeCompare(String(b))
-      );
-    }
-
-    const totalCommands = allCommands.size;
-
-    // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-    // 𝐌𝐀𝐈𝐍 𝐌𝐄𝐍𝐔
-    // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-    let msg =
-`╭━━━━━━━━━━━━━━━━━━━━━━╮
-┃   👑 𝐀𝐙𝐘𝐗 𝐑𝐄𝐙 𝐁𝐎𝐓 𝐌𝐄𝐍𝐔
-╰━━━━━━━━━━━━━━━━━━━━━━╯
-
-┏━━━━━━━━━━━━━━━━━━━━━━┓
-┃ 🤖 𝐂𝐎𝐌𝐌𝐀𝐍𝐃 𝐈𝐍𝐅𝐎
-┣━━━━━━━━━━━━━━━━━━━━━━┫
-┃ ✦ Prefix  ➤ ${prefix}
-┃ ✦ Total   ➤ ${totalCommands} Commands
-┃ ✦ Author  ➤ 𝐅𝐀𝐇𝐀𝐃
-┃ ✦ Version ➤ 7.0
-┗━━━━━━━━━━━━━━━━━━━━━━┛
-
-💠 𝐀𝐋𝐋 𝐂𝐎𝐌𝐌𝐀𝐍𝐃𝐒
-`;
-
-    // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-    // 𝐂𝐀𝐓𝐄𝐆𝐎𝐑𝐈𝐄𝐒
-    // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    // --- full menu ---
+    let msg = "┍━━━━━━━━━━━━━━━●\n┋ 𓊈◎ DI-ABLO JI-SOO BOT ◎𓊉\n┕━━━━━━━━━━━━━━━●\n\n\n";
     const sortedCategories = Object.keys(categories).sort();
 
     for (const cat of sortedCategories) {
-      const commands = categories[cat];
+      msg += `╭━━━𓊈 ☞«❮⧪❯»☜ ${toSmallCaps(cat)} 𓊉\n`;
+      const commands = categories[cat].sort();
 
-      msg += `\n╭─── ${categoryFont(cat)} ───╮\n`;
-
-      for (const cmdName of commands) {
-        msg += `│ ⎙ ${fancyFont(cmdName)}\n`;
+      for (let i = 0; i < commands.length; i += 2) {
+        const a = toCmdFont(commands[i]);
+        const b = commands[i + 1] ? toCmdFont(commands[i + 1]) : null;
+        msg += b ? `┋✴» ${a}   ✴» ${b}\n` : `┋✴» ${a}\n`;
       }
 
-      msg += `╰──────────────────╯\n`;
+      msg += `┕━━━━━━━━━━━━━━●\n\n`;
     }
 
     msg +=
-`\n╭━━━━━━━━━━━━━━━━━━━━━━╮
-┃ 📖 𝐇𝐎𝐖 𝐓𝐎 𝐔𝐒𝐄
-╰━━━━━━━━━━━━━━━━━━━━━━╯
+      `┍━━━━━━━━━━━━━━━━━●\n` +
+      ` 𓊈⧪𓊉 Total Commands: ${allCommands.size - 1}\n` +
+      ` 𓊈✴𓊉 Prefix: ${prefix}\n` +
+      ` 𓊈༺𓆩♛𓆪༻𓊉 Owner: 𝗡𝗔𝗗𝗨 \n` +
+      `┕━━━━━━━━━━━━━━━━━●`;
 
-➤ ${prefix}help
-➤ ${prefix}help <command>
-
-💡 Example:
-➤ ${prefix}help weather
-➤ ${prefix}help ai
-
-━━━━━━━━━━━━━━━━━━━━━━
-👑 𝐈𝐒𝐇𝐔𝐔 𝐁𝐎𝐓
-⚡ 𝐒𝐓𝐀𝐘 𝐀𝐂𝐓𝐈𝐕𝐄 • 𝐄𝐍𝐉𝐎𝐘`;
-
-    // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-    // 𝐑𝐀𝐍𝐃𝐎𝐌 𝐆𝐈𝐅
-    // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-    const gifURLs = [
-      "https://i.imgur.com/Xw6JTfn.gif",
-      "https://i.imgur.com/mW0yjZb.gif",
-      "https://i.imgur.com/KQBcxOV.gif"
-    ];
-
-    const randomGifURL =
-      gifURLs[Math.floor(Math.random() * gifURLs.length)];
-
-    const gifFolder = path.join(__dirname, "cache");
-
-    if (!fs.existsSync(gifFolder)) {
-      fs.mkdirSync(gifFolder, { recursive: true });
-    }
-
-    const gifName = path.basename(randomGifURL);
-    const gifPath = path.join(gifFolder, gifName);
-
-    try {
-      if (!fs.existsSync(gifPath)) {
-        await downloadGif(randomGifURL, gifPath);
-      }
-
-      return message.reply({
-        body: msg,
-        attachment: fs.createReadStream(gifPath)
-      });
-    } catch (error) {
-      // GIF download fail হলেও help menu কাজ করবে
-      return message.reply(msg);
-    }
+    return message.reply({
+      body: msg,
+      attachment: attachment
+    });
   }
 };
 
-// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-// 𝐆𝐈𝐅 𝐃𝐎𝐖𝐍𝐋𝐎𝐀𝐃𝐄𝐑
-// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-function downloadGif(url, dest) {
-  return new Promise((resolve, reject) => {
-    const file = fs.createWriteStream(dest);
-
-    https.get(url, (res) => {
-      if (
-        res.statusCode >= 300 &&
-        res.statusCode < 400 &&
-        res.headers.location
-      ) {
-        file.close();
-        fs.unlink(dest, () => {});
-
-        return downloadGif(res.headers.location, dest)
-          .then(resolve)
-          .catch(reject);
-      }
-
-      if (res.statusCode !== 200) {
-        file.close();
-        fs.unlink(dest, () => {});
-        return reject(
-          new Error(`GIF download failed: ${res.statusCode}`)
-        );
-      }
-
-      res.pipe(file);
-
-      file.on("finish", () => {
-        file.close(resolve);
-      });
-
-      file.on("error", (err) => {
-        file.close();
-        fs.unlink(dest, () => {});
-        reject(err);
-      });
-    }).on("error", (err) => {
-      file.close();
-      fs.unlink(dest, () => {});
-      reject(err);
-    });
+// ★ নতুন axios downloader
+async function downloadFile(url, dest) {
+  const response = await axios({
+    url,
+    method: "GET",
+    responseType: "stream",
+    timeout: 20000 // ২০ সেকেন্ড টাইমআউট
   });
-      }
+
+  const writer = fs.createWriteStream(dest);
+  response.data.pipe(writer);
+
+  return new Promise((resolve, reject) => {
+    writer.on("finish", resolve);
+    writer.on("error", reject);
+  });
+  }
