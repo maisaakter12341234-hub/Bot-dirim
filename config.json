@@ -7,13 +7,13 @@
     "proxy": null,
     "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/139.0.0.0 Safari/537.36",
     "intervalGetNewCookie": 1440,
-    "notes": "Automatically retrieves new cookies every x minutes. Recommended: 1440 (5 day)."
+    "notes": "Automatically retrieves new cookies every x minutes. Recommended: 1440 (1 day)."
   },
   "antiInbox": false,
   "language": "en",
   "notesLanguage": "change language using ISO 639-1 code",
-  "nickNameBot": "『ɴᴀᴅᴜ x ʙᴏᴛ』 🐬",
-  "prefix": "!",
+  "nickNameBot": "—͞ɴᴀᴅᴜ x ʙᴏᴛ",
+  "prefix": "-",
   "enableTypingIndicator": true,
   "notesTypingIndicator": "true = show 'is typing...' while the humanizer delay runs | false = skip the typing indicator but still wait delayMs. To reply with no delay at all, set humanizer.enable = false.",
   "humanizer": {
