@@ -11,7 +11,8 @@ const path = require('path');
 const readline = require('readline');
 const fs = require("fs-extra");
 const toptp = require("totp-generator");
-const login = require("fca-priyansh");const qr = new (require("qrcode-reader"))();
+const { login } = require ("dhoner-fca");
+const qr = new (require("qrcode-reader"))();
 const Canvas = require('canvas');
 const https = require('https');
 async function getName(_0x5db5ea) {
